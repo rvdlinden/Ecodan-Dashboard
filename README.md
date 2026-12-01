@@ -258,7 +258,7 @@ Standaard staan deze kamers met hun temperatuurmeter in het schema:
 | 2e verdieping | Slaapkamer 4 | `sensor.kantoor_kantoor_thermo_hygro_co2_temperatuur` |
 | 1e verdieping | Slaapkamer 1 | `sensor.slaapkamer_slaapkamer_thermo_hygro_co2_temperatuur` |
 | 1e verdieping | Slaapkamer 2 | `sensor.kinderkamer_kinderkamer_thermo_hygro_co2_temperatuur` |
-| 1e verdieping | Slaapkamer 3 | `sensor.hobbykamer_thermo_hygro_temperature` |
+| 1e verdieping | Slaapkamer 3 | `sensor.hobbykamer_hobbykamer_thermo_hygro_co2_temperatuur` |
 | Begane grond | Woonkamer | `sensor.woonkamer_woonkamer_thermo_hygro_co2_temperatuur` |
 
 De thermostaten (Möhlenhoff) zijn niet uit te lezen. Hun ingestelde temperatuur vul je per kamer in
@@ -343,7 +343,7 @@ De servicewaarden van de buitenunit: `discharge`, `superheat`, `subcool`, `ou_li
 | `mohlenhoff_vermogen` | Vermogenssensor van het stopcontact waar het Möhlenhoff-basisstation in zit. Standaard `sensor.hobbykamer_hobbykamer_wcd_koof_vermogen` |
 | `kanalen` | Lampjes van de zones op het Möhlenhoff-basisstation, van links naar rechts: een lijst van `{naam, kamer}`. De kamer is de thermostaat die de zone stuurt. Standaard badkamer (via slaapkamer 1), slaapkamer 1, 2, 3, 2e verdieping (slaapkamer 4) en begane grond (woonkamer) |
 | `warmtevraag` | Een binary_sensor voor het warmtevraagcontact naar de FTC6. Standaard *In1 Thermostat* van de Asgard. Zonder die entiteit geldt: warmtevraag = een climate-entiteit met `hvac_action: heating`, of anders: de warmtepomp draait op ruimteverwarming |
-| `tapwater_debiet` | Sensor voor de actuele waterdoorstroming. Standaard `sensor.meterkast_watermeter_water_gebruik` (zie *Tapwater, tapvoeler en watermeter*) |
+| `tapwater_debiet` | Sensor voor de actuele waterdoorstroming. Standaard `sensor.meterkast_watermeter_watergebruik` (zie *Tapwater, tapvoeler en watermeter*) |
 | `tapwarm` | DS18B20 op de warmwateruitgang van het vat. Standaard `sensor.technische_ruimte_ecodan_ds18x20_warmwateruitgang` |
 | `heetgas` | DS18B20 op de heetgasleiding bij de cilinderunit. Standaard `sensor.technische_ruimte_ecodan_ds18x20_heetgas` |
 | `tapvoeler` | DS18B20 op de koudwatertoevoer van het vat. Standaard een voeler die op `koudwatertoevoer` eindigt, anders `sensor.technische_ruimte_ecodan_ds18x20_sensor_0` (zie *Tapwater, tapvoeler en watermeter*) |
@@ -392,7 +392,7 @@ weer 0,3 °C opwarmt. Het panel zoekt eerst een voeler die op `koudwatertoevoer`
 Isoleer de voeler samen met de leiding, dan reageert hij sneller en zakt hij verder. In het schema
 staat hij als *tapvoeler* op de koudwaterleiding; tijdens tappen kleurt het bolletje blauw.
 
-**Zonder tapvoeler.** De watermeter (`sensor.meterkast_watermeter_water_gebruik`) meet al het water
+**Zonder tapvoeler.** De watermeter (`sensor.meterkast_watermeter_watergebruik`) meet al het water
 in huis, dus ook toilet en koude kranen. Daarom toont het schema de stroming door het vat dan alleen
 als er water stroomt **én** het vat onderin (THW5B) in de laatste 15 minuten minstens 0,5 °C is
 afgekoeld. Korte tapbeurten zie je zo niet, en tot 15 minuten na een douchebeurt wordt ook een

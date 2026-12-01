@@ -4,7 +4,7 @@
  * Asgard (ESPHome op de CN105 van de FTC6) en de kWh-meters in de meterkast. Alle data via de
  * HA-sessie (hass.states en hass.callWS), dus zonder tokens of losse servers.
  * ===================================================================== */
-const ECODASH_VERSION = "1.23.1";
+const ECODASH_VERSION = "1.23.2";
 
 /* ------------------------- entiteiten ------------------------------ */
 // Per sleutel: domein en achtervoegsel na het voorvoegsel, zoals de Asgard-firmware (esphome-ecodan-hp, Engelse labels) ze noemt.
@@ -107,7 +107,7 @@ const DEFAULT_FLOORS = [
     { naam: "Slaapkamer 3", retour: "sensor.hobbykamer_hobbykamer_vloerverwarming_temperatuur_hobbykamer" }], kamers: [
     { naam: "Slaapkamer 1", entity: "sensor.slaapkamer_slaapkamer_thermo_hygro_co2_temperatuur" },
     { naam: "Slaapkamer 2", entity: "sensor.kinderkamer_kinderkamer_thermo_hygro_co2_temperatuur" },
-    { naam: "Slaapkamer 3", entity: "sensor.hobbykamer_thermo_hygro_temperature" }] },
+    { naam: "Slaapkamer 3", entity: "sensor.hobbykamer_hobbykamer_thermo_hygro_co2_temperatuur" }] },
   // begane grond: de aandrijving is losgekoppeld van de verdeler, alle lussen staan altijd open
   { naam: "BEGANE GROND", lussen: [1, 2, 3, 4, 5].map(() => ({ actuator: false })), kamers: [{ naam: "Woonkamer", entity: "sensor.woonkamer_woonkamer_thermo_hygro_co2_temperatuur" }] },
 ];
@@ -217,8 +217,8 @@ function resolveEntities(hass, cfg) {
   r.wifi_in = pick(ov.wifi_in) || wifiOf(r.p_in);
 
   // optioneel: tapwaterdebiet en warmtevraag
-  r.tap = pick(ov.tapwater_debiet) || (has("sensor.meterkast_watermeter_water_gebruik") ? "sensor.meterkast_watermeter_water_gebruik"
-    : ids.find(id => id.startsWith("sensor.") && id.includes("watermeter") && /_(water_gebruik|active_water_usage)$/.test(id)) || null);
+  r.tap = pick(ov.tapwater_debiet) || ["sensor.meterkast_watermeter_watergebruik", "sensor.meterkast_watermeter_water_gebruik"].find(has)
+    || ids.find(id => id.startsWith("sensor.") && id.includes("watermeter") && /_(watergebruik|water_gebruik|active_water_usage)$/.test(id)) || null;
   // vermogen van het stopcontact waar alleen het Möhlenhoff-basisstation in zit (override "mohlenhoff_vermogen")
   r.mpower = pick(ov.mohlenhoff_vermogen) || (has("sensor.hobbykamer_hobbykamer_wcd_koof_vermogen") ? "sensor.hobbykamer_hobbykamer_wcd_koof_vermogen" : null);
   // warmtevraag van het Möhlenhoff-basisstation van de vloerverwarming op ingang IN1 van de FTC6
