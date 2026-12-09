@@ -241,7 +241,7 @@ de stand af: pomp 1 uit het debiet (*Flow Rate*), de klep uit de bedrijfsmodus (
 de entiteitenlijst staat dan *afgeleid*. De kWh-meters worden gevonden als
 `sensor.meterkast_kwh_meter_ecodan_buitenunit_vermogen` en `..._binnenunit_vermogen`, of een
 sensor met `ecodan`, `buitenunit`/`binnenunit` en `vermogen`/`power` in de naam. Bij elke meter
-wordt de totaalteller (`..._energie_import`) gezocht, en de wifi-sterkte van de meter (een sensor
+wordt de totaalteller gezocht (`..._energieafname`, anders `..._energie_import`), en de wifi-sterkte van de meter (een sensor
 naast het vermogen met `wifi` in de naam, bij voorkeur `..._wifi_sterkte` in %, anders `..._wifi_rssi`
 in dBm). In het schema zijn de meters getekend als HomeWizard-kWh-meters: het display toont het
 verbruik van vandaag (kWh), het actuele vermogen en de wifi-sterkte als 0 tot 5 streepjes. Het rode

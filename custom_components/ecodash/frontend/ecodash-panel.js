@@ -4,7 +4,7 @@
  * Asgard (ESPHome op de CN105 van de FTC6) en de kWh-meters in de meterkast. Alle data via de
  * HA-sessie (hass.states en hass.callWS), dus zonder tokens of losse servers.
  * ===================================================================== */
-const ECODASH_VERSION = "1.23.2";
+const ECODASH_VERSION = "1.23.3";
 
 /* ------------------------- entiteiten ------------------------------ */
 // Per sleutel: domein en achtervoegsel na het voorvoegsel, zoals de Asgard-firmware (esphome-ecodan-hp, Engelse labels) ze noemt.
@@ -196,11 +196,10 @@ function resolveEntities(hass, cfg) {
   };
   const energyOf = (side, p) => {
     const c = [];
-    if (p) c.push(p.replace(/_(vermogen|power)$/, "_energie_import"), p.replace(/_(vermogen|power)$/, "_energy_import"),
-                  p.replace(/_(vermogen|power)$/, "_energie_import_tarief_1"));
+    if (p) c.push(...["_energieafname", "_energie_import", "_energy_import", "_energie_import_tarief_1"].map(x => p.replace(/_(vermogen|power)$/, x)));
     const f = c.find(has);
     if (f) return f;
-    return meter(side).find(id => /_(energie|energy)_import$/.test(id)) || null;
+    return meter(side).find(id => /_(energieafname|energie_import|energy_import)$/.test(id)) || null;
   };
   r.p_out = pick(ov.p_out) || powerOf("buitenunit");
   r.p_in = pick(ov.p_in) || powerOf("binnenunit");
